@@ -1,6 +1,5 @@
-const data= {
-
-  work:{
+const data = {
+  work: {
     "title": "Work",
     "timeframes": {
       "daily": {
@@ -17,7 +16,7 @@ const data= {
       }
     }
   },
-  play:{
+  play: {
     "title": "Play",
     "timeframes": {
       "daily": {
@@ -34,7 +33,7 @@ const data= {
       }
     }
   },
-  study:{
+  study: {
     "title": "Study",
     "timeframes": {
       "daily": {
@@ -51,7 +50,7 @@ const data= {
       }
     }
   },
-  exercice:{
+  exercise: {
     "title": "Exercise",
     "timeframes": {
       "daily": {
@@ -68,7 +67,7 @@ const data= {
       }
     }
   },
-  social:{
+  social: {
     "title": "Social",
     "timeframes": {
       "daily": {
@@ -85,7 +84,7 @@ const data= {
       }
     }
   },
-  self_care:{
+  self_care: {
     "title": "Self Care",
     "timeframes": {
       "daily": {
@@ -104,26 +103,56 @@ const data= {
   }
 
 }
-console.log(data)
 
-function myFunction(timeframes="daily"){
-  let parentdiv=document.getElementById("stuff")
-  parentdiv.innerHTML=`${Object.entries(data).map(([key,value])=>{
-    return(`
-             <div class="work">
-          <img src="images/icon-work.svg" class="icon" />
-          <div class="work1 all-boxes">
+let activeBtnId = "daily";
+
+const dailyBtn = document.getElementById("daily");
+const weeklyBtn = document.getElementById("weekly");
+const monthlyBtn = document.getElementById("monthly");
+
+
+function myFunction(timeRange = "daily") {
+  const parentdiv = document.getElementById("stuff");
+
+  if (activeBtnId !== timeRange) {
+    document.getElementById(activeBtnId).classList.remove("active-button");
+  } else {
+    document.getElementById(timeRange).classList.remove("active-button");
+  }
+  activeBtnId = timeRange
+
+  document.getElementById(timeRange).className += " active-button";
+
+  const conciseListTimeChange = (
+    timeRange === "daily" ? "Yesterday"
+      : timeRange === "weekly" ? "Last Week"
+        : "Last Month");
+
+  parentdiv.innerHTML = `${Object.entries(data).map(([key, value]) => {
+    key === "self_care" ? key = "self-care" : key;
+
+
+    return (`<div class="${key} data">
+          <img src="/images/icon-${key}.svg" alt="${value.title} icon" class="icon" />
+          <div class="${key}1 all-boxes">
             <h4>
-              Work<span class="ellip"
-                ><img src="images/icon-ellipsis.svg"
-              /></span>
+              ${value.title}
+              <span class="ellip">
+              <img src="images/icon-ellipsis.svg"/>
+              </span>
             </h4>
-            <ul class="listw bigf">
-              <li>32hrs</li>
-              <li>Last week 40hrs</li>
+            <ul class="list${key.slice(0, 1)} bigf">
+              <li>${value.timeframes[timeRange].current} hrs</li>
+              <li>${conciseListTimeChange} - ${value.timeframes[timeRange].previous} hrs</li>
             </ul>
           </div>
-        </div>
-      `)
-  })}`
+        </div>`)
+  }).join("")}`;
 }
+
+dailyBtn.addEventListener("click", () => myFunction("daily"));
+weeklyBtn.addEventListener("click", () => myFunction("weekly"));
+monthlyBtn.addEventListener("click", () => myFunction("monthly"));
+
+
+document.addEventListener("readystatechange", () => myFunction("daily"));

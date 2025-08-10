@@ -1,123 +1,149 @@
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-	.all-boxes{
-	    position:absolute; 
-		background-color:hsl(235, 46%, 20%);
-		width:100%; 
-		height:80%; 
-		top:20%; 
-		border-radius:20px;		
-	}
-	.container{
-		display: grid;
-		grid-template-columns: 15% 45%;
-		justify-content: center;
-		gap:10px;
-		height:500px;
-		width:100%; 
-		background-color:black;
-	}
-	.container > div{
-	    margin:5px 5px;
-		border-radius:20px;
-	}
-	#stuff{
-		display: grid;
-		grid-template-columns:1fr 1fr 1fr 1fr;
-		gap: 10px;
-		/*width:fit-content; height: fit-content;*/
-	}
-	.img{
-  	    position:absolute; 
-		left:15px; 
-		top:15px;
-	 }
-	.report{
-		position:relative; 
-		grid-row: 1 / span 2;
-		background-color:hsl(235, 46%, 20%);
-	}
-	.card{
-		width:100%; 
-		height:70%; 
-		background-color:hsl(246, 80%, 60%);
-		border-radius:20px; 
-		position:relative; 
-		top:0px;		
-	}
-	/*span{font-weight:bold; font-size:1.5em;}*/
-	.work{
-		background-color:violet; 
-		position:relative;			
-	}
-	.play{
-		background-color:tomato; 
-		position:relative;
-	}
-	.study{
-		background-color:hsl(348, 100%, 68%); 
-		position:relative;	
-	}
-	.exercise{
-		background-color:orange; 
-		position:relative;	
-	}
-	.social{
-		background-color:gray; 
-		position:relative;	
-	}
-	.self-care{
-		background-color:red; 
-		position:relative;	
-	}
-	.icon{
-	    border:none; 
-		position:absolute;
-		right:12px; 
-		top:-5px; 
-		opacity:.6; 
-		width:60px; 
-		height:60px;
-	}
-	
-	h4{
-	    color:white; 
-		padding-left:30px;}
-    .custom-image{
-	    height: 60px; 
-		width: 60px;
-		border-radius:50%; 
-		border: 3px solid brown;
-	}
-	.ellip{
-		position:absolute; 
-		right:10px; 
-		border:none;
-		border-radius:none;
-	}
-	.custom-button{
-	  top:75%; 
-	  position:absolute;
-	  color:blue;	
-	}
-    button{
-	 color: gray;
-	 background-color: transparent;
-	 margin: 5px;
-    border:none;
-	}
-   button:hover{
-	 color:white; font-weight:bolder; 
-   }
-   ul{
-	 list-style-type: none;
-	 position:absolute;
-     top:30%;
-	 left: -20px;
-	 color:white;
-	 margin:none;
-   }
-   
-    .bigf li:nth-child(1){
-	  font-size:3em;
-    }
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+.all-boxes {
+  position: absolute;
+  background-color: hsl(235, 46%, 20%);
+  width: 100%;
+  height: 80%;
+  top: 20%;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+.container {
+  display: grid;
+  grid-template-columns: 15% 50%;
+  justify-content: center;
+  gap: 10px;
+  height: 500px;
+  width: 100%;
+  background-color: black;
+}
+.container > div {
+  margin: 5px 5px;
+  border-radius: 20px;
+}
+.active-button {
+  color: white;
+  font-weight: bolder;
+  text-decoration: underline 1px white;
+}
+.data {
+  border-radius: 20px;
+  object-fit: contain;
+  position: relative;
+}
+#stuff {
+  display: grid;
+  height: inherit;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  /*width:fit-content; height: fit-content;*/
+}
+.img {
+  position: absolute;
+  left: 15px;
+  top: 15px;
+}
+.report {
+  position: relative;
+  grid-row: 1 / span 2;
+  background-color: hsl(235, 46%, 20%);
+}
+.card {
+  width: 100%;
+  height: 70%;
+  background-color: hsl(246, 80%, 60%);
+  border-radius: 20px;
+  position: relative;
+  top: 0px;
+}
+/*span{font-weight:bold; font-size:1.5em;}*/
+.work {
+  background-color: violet;
+  position: relative;
+}
+.play {
+  background-color: tomato;
+  position: relative;
+}
+.study {
+  background-color: hsl(348, 100%, 68%);
+  position: relative;
+}
+.exercise {
+  background-color: orange;
+  position: relative;
+}
+.social {
+  background-color: gray;
+  position: relative;
+}
+.self-care {
+  background-color: red;
+  position: relative;
+}
+.icon {
+  border: none;
+  position: absolute;
+  right: 12px;
+  top: -5px;
+  opacity: 0.6;
+  width: 60px;
+  height: 60px;
+}
+
+h4 {
+  color: white;
+  padding-left: 30px;
+}
+.custom-image {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  border: 3px solid brown;
+}
+.ellip {
+  position: absolute;
+  right: 10px;
+  border: none;
+  border-radius: none;
+}
+.custom-button {
+  top: 75%;
+  position: absolute;
+  width: 100%;
+  color: blue;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
+}
+button {
+  color: gray;
+  background-color: transparent;
+  margin: 5px;
+  border: none;
+}
+button:hover {
+  color: white;
+  font-weight: bolder;
+  cursor: pointer;
+}
+ul {
+  list-style-type: none;
+  position: absolute;
+  top: 30%;
+  left: -20px;
+  color: white;
+  margin: none;
+}
+
+.bigf li:nth-child(1) {
+  font-size: 3em;
+}
